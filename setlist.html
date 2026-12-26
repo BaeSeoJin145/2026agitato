@@ -69,6 +69,22 @@
             margin-bottom: 1.2rem;
         }
 
+        .album-covers {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .album-cover {
+            width: clamp(120px, 28vw, 175px);
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border: 1px solid #d4d4d4;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+        }
+
         .setlist-songs {
             list-style: none;
             display: flex;
@@ -231,7 +247,7 @@
             },
             {
                 team: "CIS",
-                songs: ["Some Like It Hot - SPYAIR", "넌 내게 반했어 - 크라잉넛"],
+                songs: ["Some Like It Hot - SPYAIR", "넌 내게 반했어 - 노브레인"],
                 members: []
             },
             {
@@ -247,7 +263,7 @@
             },
             {
                 team: "수아팀",
-                songs: ["우리의 꿈 - 코요테", "낭만고양이 - 체리필터"],
+                songs: ["우리의 꿈 - 코요태", "낭만고양이 - 체리필터"],
                 members: [
                     { pos: "Vocal", names: "황수아" },
                     { pos: "Guitar", names: "정승우, 임재민" },
@@ -274,6 +290,20 @@
             }
         ];
 
+        const albumCovers = {
+            "OPENING": ["elbum/lastday.jpeg"],
+            "서윤팀": ["elbum/timelapse.jpg", "elbum/highlight.jpg"],
+            "슬기팀": ["elbum/loveholic.jpeg", "elbum/antifreeze.jpeg"],
+            "소윤팀": ["elbum/백일몽.jpg", "elbum/시간을 달리네.jpeg"],
+            "LUNATIC": [],
+            "민이팀": ["elbum/zenzenzense.jpeg", "elbum/사랑이라 했던 말속에서.jpeg", "elbum/ㅈㅣㅂ.jpeg"],
+            "CIS": ["elbum/some like it hot.jpeg", "elbum/넌 내게 반했어.jpg"],
+            "민희팀": ["elbum/love attack.jpeg", "elbum/오리날다.jpg"],
+            "수아팀": ["elbum/우리의 꿈.jpg", "elbum/낭만 고양이.jpeg"],
+            "준우팀": ["elbum/맨정신.jpeg", "elbum/좋지 아니한가.jpeg"],
+            "???": []
+        };
+
         const tabsContainer = document.getElementById("team-tabs");
         const cardContainer = document.getElementById("setlist-card");
 
@@ -283,6 +313,12 @@
                 btn.classList.toggle("active", i === index);
             });
 
+            const covers = albumCovers[item.team] || [];
+            const coversHtml = covers.length > 0
+                ? `<div class="album-covers">${covers.map(src =>
+                    `<img class="album-cover" src="${src}" alt="${item.team} 앨범 커버" loading="lazy">`
+                ).join("")}</div>`
+                : "";
             const songsHtml = item.songs.map(s => `<li>${s}</li>`).join("");
             const membersHtml = item.members.length > 0
                 ? `<div class="setlist-members">${item.members.map(m =>
@@ -291,6 +327,7 @@
                 : "";
 
             cardContainer.innerHTML = `
+                ${coversHtml}
                 <h2 class="setlist-team-title">${item.team}</h2>
                 <ul class="setlist-songs">${songsHtml}</ul>
                 ${membersHtml}
